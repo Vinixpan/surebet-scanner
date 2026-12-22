@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: surebet-scanner
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: ODDSPAPI_API_KEY
+        sync: false

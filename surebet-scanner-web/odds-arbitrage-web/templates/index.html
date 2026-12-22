@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surebet Scanner</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><header><div><span class="eyebrow">PRE-MATCH ODDS</span><h1>Surebet Scanner</h1><p>Compare Stake and Betify odds and identify potential arbitrage opportunities.</p></div><span class="pill">WEB APP</span></header>
+<section class="panel"><div class="status"><span id="dot"></span><span id="status">Checking configuration…</span></div>
+<p class="note">The OddsPapi key is read only by the server. Never paste it into this page.</p>
+<button id="scan">Scan available data</button><pre id="result">Ready when your OddsPapi key is configured in Render.</pre></section>
+<footer>Prematch mode · All sports · Stake + Betify</footer></main>
+<script>
+async function status(){try{const r=await fetch('/api/status');const d=await r.json();document.getElementById('status').textContent=d.configured?'API key configured':'API key missing — add ODDSPAPI_API_KEY in Render';document.getElementById('dot').className=d.configured?'good':'bad'}catch(e){document.getElementById('status').textContent='Cannot reach server'}}
+status();
+document.getElementById('scan').onclick=async()=>{const b=document.getElementById('scan'),o=document.getElementById('result');b.disabled=true;b.textContent='Scanning…';o.textContent='Fetching prematch data…';try{const r=await fetch('/api/scan');const d=await r.json();o.textContent=JSON.stringify(d,null,2)}catch(e){o.textContent=String(e)}finally{b.disabled=false;b.textContent='Scan available data'}};
+</script></body></html>
